@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22271d">
+  <title>MindSpace — Overview</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to content</a>
+  <main id="workspace" tabindex="-1">
+    <header class="glass-bar">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">✳</span>MindSpace</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#journal">Journal</a>
+        <a href="#goals">Goals</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#learning">Learning</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="glass-action" href="#journal">Write a reflection <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section id="overview" class="view" aria-labelledby="overview-title">
+      <div class="hero">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> <time id="today"></time></p>
+        <h1 id="overview-title">Give yourself<br><em>room to grow.</em></h1>
+        <p class="hero-description">Make time for reflection, plan what matters, and keep learning at your own pace.</p>
+
+        <div class="hero-cards">
+          <section class="panel" aria-labelledby="focus-title">
+            <div class="panel-heading"><h2 id="focus-title">Today’s focus</h2><a class="arrow-link" href="#learning" aria-label="Open Learning">↗</a></div>
+            <h3>Build my first Node.js server</h3>
+            <p>Practice handling requests and sending responses.</p>
+            <div class="progress-line"><span>Learning progress</span><strong id="focus-progress-label">0%</strong></div>
+            <progress id="focus-progress" aria-label="Learning progress" value="0" max="100"></progress>
+          </section>
+          <section class="panel" aria-labelledby="mood-title">
+            <h2 id="mood-title">How are you feeling?</h2>
+            <p>Take a moment to check in with yourself.</p>
+            <div class="moods" role="group" aria-label="Today's mood">
+              <button type="button" aria-pressed="false" data-mood="Low"><span aria-hidden="true">😞</span>Low</button>
+              <button type="button" aria-pressed="false" data-mood="Uneasy"><span aria-hidden="true">😕</span>Uneasy</button>
+              <button type="button" aria-pressed="false" data-mood="Okay"><span aria-hidden="true">😐</span>Okay</button>
+              <button type="button" aria-pressed="false" data-mood="Good"><span aria-hidden="true">😊</span>Good</button>
+              <button type="button" aria-pressed="false" data-mood="Great"><span aria-hidden="true">🤩</span>Great</button>
+            </div>
+            <p id="mood-status" class="status" role="status"></p>
+          </section>
+        </div>
+      </div>
+
+      <div class="section-heading"><h2>Your workspace</h2></div>
+      <div class="shortcuts">
+        <a class="shortcut" href="#journal"><span class="tile-icon journal-icon" aria-hidden="true">▤</span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Journal</strong><small>Make sense of your day</small></a>
+        <a class="shortcut" href="#goals"><span class="tile-icon goals-icon" aria-hidden="true">◎</span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Goals</strong><small>Give your plans direction</small></a>
+        <a class="shortcut" href="#tasks"><span class="tile-icon tasks-icon" aria-hidden="true">☑</span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Tasks</strong><small>Decide what comes next</small></a>
+        <a class="shortcut" href="#learning"><span class="tile-icon learning-icon" aria-hidden="true">◇</span><span class="tile-arrow" aria-hidden="true">↗</span><strong>Learning</strong><small>Build a skill over time</small></a>
+      </div>
+
+      <div class="dashboard-grid lower-grid">
+        <section class="panel">
+          <h2>Daily thought</h2>
+          <blockquote id="daily-quote">“A small step still changes where you’re standing.”</blockquote>
+          <p id="quote-author">MindSpace</p>
+          <p id="quote-status" class="status" role="status"></p>
+        </section>
+        <section class="panel">
+          <h2>Recent activity</h2>
+          <p id="activity-empty">New journal entries and tasks will appear here.</p>
+          <ul id="activity" class="activity-list"></ul>
+          <p id="activity-status" class="status" role="status"></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="journal" class="view" aria-labelledby="journal-title" hidden>
+      <header class="page-intro"><h1 id="journal-title">Journal</h1><p>A place to put your thoughts into words.</p></header>
+      <div class="page-grid">
+        <section class="panel">
+          <h2>Write an entry</h2>
+          <form id="journal-form">
+            <label for="entry-title">Title</label>
+            <input id="entry-title" name="title" maxlength="100" required>
+            <label for="entry-text">What’s on your mind?</label>
+            <textarea id="entry-text" name="text" rows="7" maxlength="5000" required></textarea>
+            <button class="button" type="submit">Add entry</button>
+            <button class="button secondary" type="button" id="cancel-entry-edit" hidden>Cancel edit</button>
+            <p class="status" role="status" id="journal-status"></p>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Past entries</h2>
+          <label for="entry-search">Search entries</label>
+          <input id="entry-search" type="search" placeholder="Search by title or thought">
+          <p id="history-status" class="status" role="status"></p>
+          <ul id="entries" class="records"></ul>
+          <p id="entries-empty">Your entries will appear here.</p>
+        </section>
+      </div>
+    </section>
+    <section id="goals" class="view" aria-labelledby="goals-title" hidden>
+      <header class="page-intro"><h1 id="goals-title">Goals</h1><p>Decide what you want to work toward.</p></header>
+      <section class="panel feature-panel">
+        <h2>Your goals</h2>
+        <form id="goal-form" class="inline-form">
+          <label for="goal-name">Goal name</label>
+          <input id="goal-name" name="name" maxlength="120" required>
+          <button class="button" type="submit">Add goal</button>
+          <button class="button secondary" type="button" id="cancel-goal" hidden>Cancel edit</button>
+        </form>
+        <p id="goals-status" class="status" role="status"></p>
+        <ul id="goal-list" class="records"></ul>
+        <p id="goals-empty">Add a goal to get started.</p>
+      </section>
+    </section>
+    <section id="tasks" class="view" aria-labelledby="tasks-title" hidden>
+      <header class="page-intro"><h1 id="tasks-title">Tasks</h1><p>Pick a small, concrete step for today.</p></header>
+      <section class="panel feature-panel">
+        <h2>Today’s list</h2>
+        <form id="task-form" class="inline-form">
+          <label for="task-name">Task name</label>
+          <input id="task-name" name="name" maxlength="120" required>
+          <button class="button" type="submit">Add task</button>
+        </form>
+        <ul id="task-list" class="records"></ul>
+        <p id="tasks-empty">Add a task to get started.</p>
+        <p id="task-count" class="status" role="status"></p>
+        <p id="tasks-status" class="status" role="status"></p>
+      </section>
+    </section>
+    <section id="learning" class="view" aria-labelledby="learning-title" hidden>
+      <header class="page-intro"><h1 id="learning-title">Learning</h1><p>Track your first steps with Node.js.</p></header>
+      <section class="panel feature-panel">
+        <h2>My first backend project</h2>
+        <p>Check off a milestone when you can explain how it works.</p>
+        <ul id="milestones" class="records"></ul>
+        <p id="learning-status" class="status" role="status"></p>
+        <p id="learning-save-status" class="status" role="status"></p>
+      </section>
+    </section>
+    <section id="about" class="view" aria-labelledby="about-title" hidden>
+      <header class="page-intro"><h1 id="about-title">About MindSpace</h1><p>A dashboard for reflection, planning, and learning.</p></header>
+      <section class="panel feature-panel">
+        <h2>Where your progress is saved</h2>
+        <p>When you open MindSpace on localhost, Node saves your journal, goals, tasks, daily moods, and learning progress in local JSON files. Open the HTML file directly for a preview that resets when you reload.</p>
+        <a class="button" href="#overview">Back to overview</a>
+      </section>
+    </section>
+    <footer>MindSpace</footer>
+  </main>
+</body>
+</html>
